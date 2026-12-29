@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}2FA Setup | Secure Login System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-7">
+            <div class="sls-card p-4 p-md-5">
+                {% if setup_complete %}
+                    <div class="text-center mb-4">
+                        <div class="sls-auth-badge sls-badge-success mx-auto mb-3">
+                            <i class="bi bi-shield-fill-check"></i>
+                        </div>
+                        <h2 class="fw-bold text-white mb-1">2FA Enabled Successfully!</h2>
+                        <p class="text-secondary small mb-0">
+                            Save these one-time recovery codes now. They are stored as bcrypt hashes and will not be shown again.
+                        </p>
+                    </div>
+
+                    <div class="row g-2 mb-4">
+                        {% for code in recovery_codes %}
+                        <div class="col-6 col-sm-4 col-md-3">
+                            <div class="sls-recovery-code text-center font-monospace py-2 px-2 rounded-3">
+                                {{ code }}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="alert sls-alert sls-alert-warning small mb-4">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        Each recovery code can be used <strong>once</strong> if you lose access to your authenticator app.
+                    </div>
+
+                    <div class="text-center">
+                        <a href="{{ url_for('auth.dashboard') }}" class="btn btn-sls-primary rounded-pill px-5">
+                            <i class="bi bi-speedometer2 me-2"></i>Return to Dashboard
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="text-center mb-4">
+                        <div class="sls-auth-badge mx-auto mb-3">
+                            <i class="bi bi-qr-code-scan"></i>
+                        </div>
+                        <h2 class="fw-bold text-white mb-1">Set Up Two-Factor Authentication</h2>
+                        <p class="text-secondary small mb-0">
+                            Scan this QR code with Google Authenticator, Microsoft Authenticator, or Authy.
+                        </p>
+                    </div>
+
+                    <div class="row align-items-center g-4 mb-4">
+                        <div class="col-md-5 text-center">
+                            <div class="bg-white p-3 rounded-4 d-inline-block shadow">
+                                <img src="data:image/png;base64,{{ qr_code_b64 }}" alt="2FA QR Code" class="img-fluid" style="max-width: 200px;">
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <h6 class="text-white fw-semibold mb-2">Step 1: Scan or enter secret</h6>
+                            <p class="small text-secondary mb-2">
+                                If you cannot scan the QR code, enter this setup key manually in your authenticator app:
+                            </p>
+                            <div class="sls-secret-box font-monospace p-2 px-3 rounded-3 mb-3 text-info user-select-all">
+                                {{ manual_secret }}
+                            </div>
+
+                            <h6 class="text-white fw-semibold mb-2">Step 2: Verify 6-digit code</h6>
+                            <form method="POST" action="{{ url_for('auth.setup_2fa') }}" novalidate>
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text sls-input-icon"><i class="bi bi-123"></i></span>
+                                    <input type="text" class="form-control sls-input font-monospace text-center fs-5"
+                                           id="otp_code" name="otp_code" placeholder="000000"
+                                           maxlength="6" inputmode="numeric" pattern="[0-9]{6}" required autocomplete="one-time-code">
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ url_for('auth.security_settings') }}" class="btn btn-outline-light rounded-pill px-4">Cancel</a>
+                                    <button type="submit" class="btn btn-sls-primary rounded-pill flex-grow-1 fw-semibold">
+                                        <i class="bi bi-check2-circle me-2"></i>Verify &amp; Enable 2FA
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

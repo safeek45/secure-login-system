@@ -1,0 +1,343 @@
+/* ==========================================================================
+   Secure Login System - Cybersecurity Theme Stylesheet
+   Dark navy blue background, blue/purple gradient accents, rounded glass cards,
+   light grey form backgrounds, green success / red error indicators.
+   ========================================================================== */
+
+:root {
+    --sls-bg: #070d1f;
+    --sls-bg-elevated: #0e1730;
+    --sls-card-bg: rgba(15, 25, 52, 0.88);
+    --sls-card-border: rgba(99, 132, 255, 0.18);
+    --sls-blue: #3b82f6;
+    --sls-purple: #8b5cf6;
+    --sls-cyan: #22d3ee;
+    --sls-green: #10b981;
+    --sls-red: #ef4444;
+    --sls-warning: #f59e0b;
+    --sls-input-bg: #eef2f7;
+    --sls-input-text: #0f172a;
+    --sls-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    --sls-gradient-hover: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+}
+
+html, body {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(34, 211, 238, 0.08), transparent 40%),
+        var(--sls-bg);
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+.fw-extrabold {
+    font-weight: 800;
+}
+
+.font-monospace {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Navbar */
+.sls-navbar {
+    background: rgba(7, 13, 31, 0.86);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--sls-card-border);
+}
+
+.sls-brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--sls-gradient);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+}
+
+.sls-text-gradient {
+    background: var(--sls-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: #cbd5e1;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+    color: #fff;
+}
+
+/* Cards */
+.sls-card {
+    background: var(--sls-card-bg);
+    border: 1px solid var(--sls-card-border);
+    border-radius: 1.25rem;
+    box-shadow: 0 18px 42px rgba(2, 6, 23, 0.45);
+    backdrop-filter: blur(10px);
+}
+
+.sls-feature-card {
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sls-feature-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(139, 92, 246, 0.55);
+    box-shadow: 0 22px 48px rgba(59, 130, 246, 0.16);
+}
+
+/* Hero */
+.sls-subtitle {
+    color: #93c5fd;
+    font-weight: 500;
+    max-width: 680px;
+}
+
+.sls-hero-desc {
+    max-width: 720px;
+    line-height: 1.65;
+}
+
+.sls-pill-badge {
+    background: rgba(59, 130, 246, 0.16);
+    color: #93c5fd;
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+}
+
+.sls-pill-success {
+    background: rgba(16, 185, 129, 0.15);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.78rem;
+}
+
+/* Feature Icon Boxes */
+.sls-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.sls-icon-blue { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+.sls-icon-purple { background: rgba(139, 92, 246, 0.18); color: #a78bfa; }
+.sls-icon-green { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+.sls-icon-cyan { background: rgba(34, 211, 238, 0.18); color: #22d3ee; }
+.sls-icon-indigo { background: rgba(99, 102, 241, 0.18); color: #818cf8; }
+.sls-icon-red { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+
+/* Auth Card Header Badge */
+.sls-auth-badge {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: var(--sls-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
+    color: #ffffff;
+    box-shadow: 0 10px 26px rgba(99, 102, 241, 0.4);
+}
+
+.sls-badge-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
+}
+
+/* Buttons */
+.btn-sls-primary {
+    background: var(--sls-gradient);
+    border: none;
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(59, 130, 246, 0.32);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.btn-sls-primary:hover,
+.btn-sls-primary:focus {
+    background: var(--sls-gradient-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(139, 92, 246, 0.4);
+}
+
+/* Forms (Light grey backgrounds for high readability) */
+.sls-label {
+    color: #e2e8f0;
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+}
+
+.sls-input {
+    background-color: var(--sls-input-bg);
+    color: var(--sls-input-text);
+    border: 1px solid #cbd5e1;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+}
+
+.sls-input:focus {
+    background-color: #ffffff;
+    color: var(--sls-input-text);
+    border-color: var(--sls-purple);
+    box-shadow: 0 0 0 0.22rem rgba(139, 92, 246, 0.25);
+}
+
+.sls-input::placeholder {
+    color: #64748b;
+}
+
+.sls-input-icon {
+    background-color: #dde4ee;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+.sls-toggle-pw {
+    background-color: #dde4ee;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-left: 0;
+}
+
+.sls-toggle-pw:hover {
+    background-color: #cbd5e1;
+    color: #0f172a;
+}
+
+/* Password Strength Meter */
+.sls-progress {
+    height: 7px;
+    background-color: rgba(148, 163, 184, 0.2);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.sls-req-list {
+    list-style: none;
+    padding-left: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.25rem 0.75rem;
+}
+
+.sls-req-list li {
+    color: #94a3b8;
+    transition: color 0.18s ease;
+}
+
+.sls-req-list li.valid {
+    color: #34d399;
+}
+
+/* Alerts */
+.sls-alert {
+    border-radius: 0.85rem;
+    border: 1px solid transparent;
+    color: #f8fafc;
+}
+
+.sls-alert-success {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: #d1fae5;
+}
+
+.sls-alert-danger {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.45);
+    color: #fee2e2;
+}
+
+.sls-alert-warning {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: rgba(245, 158, 11, 0.45);
+    color: #fef3c7;
+}
+
+.sls-alert-info {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: rgba(59, 130, 246, 0.45);
+    color: #dbeafe;
+}
+
+/* Links & Misc */
+.sls-link {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.sls-link:hover {
+    color: #a78bfa;
+    text-decoration: underline;
+}
+
+.sls-mini-note {
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.sls-secret-box {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px dashed rgba(34, 211, 238, 0.5);
+    letter-spacing: 0.12em;
+    font-size: 0.95rem;
+    word-break: break-all;
+}
+
+.sls-recovery-code {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(99, 132, 255, 0.35);
+    color: #e2e8f0;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Tables */
+.sls-table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: rgba(59, 130, 246, 0.08);
+    border-color: rgba(148, 163, 184, 0.16);
+}
+
+.sls-table thead th {
+    color: #94a3b8;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom-color: rgba(148, 163, 184, 0.22);
+}
+
+/* Footer */
+.sls-footer {
+    background: rgba(7, 13, 31, 0.92);
+    border-top: 1px solid var(--sls-card-border);
+}
+
+code {
+    color: #67e8f9;
+}

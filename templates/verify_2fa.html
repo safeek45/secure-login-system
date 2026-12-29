@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}2FA Verification | Secure Login System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5 col-xl-4">
+            <div class="sls-card p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="sls-auth-badge mx-auto mb-3">
+                        <i class="bi bi-phone-fill"></i>
+                    </div>
+                    <h2 class="fw-bold text-white mb-1">Two-Factor Check</h2>
+                    <p class="text-secondary small mb-0">
+                        Enter the 6-digit verification code from your authenticator app.
+                    </p>
+                </div>
+
+                <form method="POST" action="{{ url_for('auth.verify_2fa') }}" novalidate>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="mb-3">
+                        <label for="otp_code" class="form-label sls-label">Authenticator Code (6 digits)</label>
+                        <div class="input-group">
+                            <span class="input-group-text sls-input-icon"><i class="bi bi-shield-lock"></i></span>
+                            <input type="text" class="form-control sls-input font-monospace text-center fs-4"
+                                   id="otp_code" name="otp_code" placeholder="000000"
+                                   maxlength="6" inputmode="numeric" autocomplete="one-time-code" autofocus>
+                        </div>
+                    </div>
+
+                    <div class="text-center my-3">
+                        <button class="btn btn-sm btn-link sls-link text-decoration-none" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#recoveryCollapse">
+                            Use a recovery code instead
+                        </button>
+                    </div>
+
+                    <div class="collapse mb-3" id="recoveryCollapse">
+                        <label for="recovery_code" class="form-label sls-label">One-Time Recovery Code</label>
+                        <input type="text" class="form-control sls-input font-monospace text-center"
+                               id="recovery_code" name="recovery_code" placeholder="XXXX-XXXX" maxlength="12">
+                    </div>
+
+                    <button type="submit" class="btn btn-sls-primary w-100 py-2 rounded-pill fw-semibold">
+                        <i class="bi bi-check-circle me-2"></i>Verify &amp; Sign In
+                    </button>
+                </form>
+
+                <hr class="border-secondary opacity-25 my-4">
+                <p class="text-center small mb-0">
+                    <a href="{{ url_for('auth.login') }}" class="text-secondary text-decoration-none">
+                        <i class="bi bi-arrow-left me-1"></i>Back to Login
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

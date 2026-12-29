@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Register | Secure Login System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6 col-xl-5">
+            <div class="sls-card p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="sls-auth-badge mx-auto mb-3">
+                        <i class="bi bi-person-plus-fill"></i>
+                    </div>
+                    <h2 class="fw-bold text-white mb-1">Create Account</h2>
+                    <p class="text-secondary small mb-0">
+                        Your password is protected with a unique salted bcrypt hash.
+                    </p>
+                </div>
+
+                <form method="POST" action="{{ url_for('auth.register') }}" id="registerForm" novalidate>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="mb-3">
+                        <label for="full_name" class="form-label sls-label">Full Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text sls-input-icon"><i class="bi bi-person"></i></span>
+                            <input type="text" class="form-control sls-input" id="full_name" name="full_name"
+                                   value="{{ form_data.full_name if form_data else '' }}"
+                                   placeholder="e.g., Aarav Sharma" maxlength="100" required autocomplete="name">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="username" class="form-label sls-label">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text sls-input-icon"><i class="bi bi-at"></i></span>
+                            <input type="text" class="form-control sls-input" id="username" name="username"
+                                   value="{{ form_data.username if form_data else '' }}"
+                                   placeholder="3-30 chars (letters, numbers, _ or -)" maxlength="30" required autocomplete="username">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label sls-label">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text sls-input-icon"><i class="bi bi-envelope"></i></span>
+                            <input type="email" class="form-control sls-input" id="email" name="email"
+                                   value="{{ form_data.email if form_data else '' }}"
+                                   placeholder="you@example.com" maxlength="150" required autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <label for="password" class="form-label sls-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text sls-input-icon"><i class="bi bi-lock"></i></span>
+                            <input type="password" class="form-control sls-input" id="password" name="password"
+                                   placeholder="Create a strong password" maxlength="72" required autocomplete="new-password"
+                                   data-strength-target="passwordStrength">
+                            <button class="btn sls-toggle-pw" type="button" data-target="password" aria-label="Toggle password visibility">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Password Strength Meter -->
+                    <div id="passwordStrength" class="mb-3">
+                        <div class="progress sls-progress mb-2" role="progressbar" aria-label="Password strength">
+                            <div class="progress-bar" id="strengthBar" style="width: 0%;"></div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="small text-secondary">Strength:</span>
+                            <span class="small fw-semibold text-secondary" id="strengthLabel">Enter password</span>
+                        </div>
+                        <ul class="sls-req-list small mb-0" id="passwordRules">
+                            <li data-rule="length"><i class="bi bi-circle me-1"></i>At least 10 characters</li>
+                            <li data-rule="upper"><i class="bi bi-circle me-1"></i>One uppercase letter (A-Z)</li>
+                            <li data-rule="lower"><i class="bi bi-circle me-1"></i>One lowercase letter (a-z)</li>
+                            <li data-rule="number"><i class="bi bi-circle me-1"></i>One number (0-9)</li>
+                            <li data-rule="special"><i class="bi bi-circle me-1"></i>One special character (!@#$%^&amp;*)</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="confirm_password" class="form-label sls-label">Confirm Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text sls-input-icon"><i class="bi bi-lock-fill"></i></span>
+                            <input type="password" class="form-control sls-input" id="confirm_password" name="confirm_password"
+                                   placeholder="Re-enter your password" maxlength="72" required autocomplete="new-password">
+                            <button class="btn sls-toggle-pw" type="button" data-target="confirm_password" aria-label="Toggle confirm password visibility">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                        <div class="small mt-1" id="matchFeedback"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-sls-primary w-100 py-2 rounded-pill fw-semibold">
+                        <i class="bi bi-shield-check me-2"></i>Create Secure Account
+                    </button>
+                </form>
+
+                <hr class="border-secondary opacity-25 my-4">
+                <p class="text-center text-secondary small mb-0">
+                    Already have an account?
+                    <a href="{{ url_for('auth.login') }}" class="sls-link fw-semibold">Sign in here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

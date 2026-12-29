@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}Home | Secure Login System{% endblock %}
+
+{% block content %}
+<div class="container">
+    {% if error_notice %}
+        <div class="alert sls-alert sls-alert-warning mb-4">
+            <i class="bi bi-exclamation-circle me-2"></i>{{ error_notice }}
+        </div>
+    {% endif %}
+    {% if rate_limit_message %}
+        <div class="alert sls-alert sls-alert-danger mb-4">
+            <i class="bi bi-shield-slash me-2"></i>{{ rate_limit_message }}
+        </div>
+    {% endif %}
+
+    <!-- Hero Section -->
+    <section class="sls-hero text-center py-4 py-lg-5">
+        <span class="badge sls-pill-badge mb-3">
+            <i class="bi bi-patch-check-fill me-1"></i>Defense-in-Depth Authentication Portal
+        </span>
+        <h1 class="display-4 fw-extrabold text-white mb-3">
+            SECURE LOGIN <span class="sls-text-gradient">SYSTEM</span>
+        </h1>
+        <p class="lead sls-subtitle mx-auto mb-4">
+            &ldquo;Your security starts with secure authentication.&rdquo;
+        </p>
+        <p class="text-secondary mx-auto mb-4 sls-hero-desc">
+            A modern, beginner-friendly cybersecurity mini project demonstrating real-world
+            authentication engineering with Flask, salted bcrypt password hashing, SQLAlchemy ORM,
+            CSRF protection, brute-force rate limiting, secure session management, and optional TOTP 2FA.
+        </p>
+
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('auth.dashboard') }}" class="btn btn-sls-primary btn-lg rounded-pill px-4">
+                    <i class="bi bi-speedometer2 me-2"></i>Go to Dashboard
+                </a>
+                <a href="{{ url_for('auth.security_settings') }}" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                    <i class="bi bi-shield-lock me-2"></i>Security Settings
+                </a>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}" class="btn btn-sls-primary btn-lg rounded-pill px-5">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                </a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-outline-light btn-lg rounded-pill px-5">
+                    <i class="bi bi-person-plus me-2"></i>Register
+                </a>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Security Feature Cards -->
+    <section class="py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-white">Core Security Mechanisms</h2>
+            <p class="text-secondary mb-0">Built with industry-standard libraries &mdash; never custom cryptography.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="sls-card sls-feature-card h-100 p-4">
+                    <div class="sls-icon-box sls-icon-blue mb-3">
+                        <i class="bi bi-fingerprint"></i>
+                    </div>
+                    <h5 class="text-white fw-semibold">Hashed Password Storage</h5>
+                    <p class="text-secondary small mb-0">
+                        Passwords are never encrypted or stored as plain text. Each password undergoes
+                        one-way adaptive hashing with <strong>bcrypt</strong> and a unique random salt before storage.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="sls-card sls-feature-card h-100 p-4">
+                    <div class="sls-icon-box sls-icon-purple mb-3">
+                        <i class="bi bi-person-check-fill"></i>
+                    </div>
+                    <h5 class="text-white fw-semibold">Secure User Authentication</h5>
+                    <p class="text-secondary small mb-0">
+                        Supports username or email login with constant-time hash verification,
+                        strict server-side input validation, and generic error messages to prevent account enumeration.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="sls-card sls-feature-card h-100 p-4">
+                    <div class="sls-icon-box sls-icon-green mb-3">
+                        <i class="bi bi-cookie"></i>
+                    </div>
+                    <h5 class="text-white fw-semibold">Session Protection</h5>
+                    <p class="text-secondary small mb-0">
+                        Uses <code>HttpOnly</code> and <code>SameSite=Lax</code> cookies, inactivity timeouts,
+                        session regeneration on login (preventing session fixation), and CSRF-protected POST logout.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="sls-card sls-feature-card h-100 p-4">
+                    <div class="sls-icon-box sls-icon-cyan mb-3">
+                        <i class="bi bi-database-lock"></i>
+                    </div>
+                    <h5 class="text-white fw-semibold">SQL Injection Prevention</h5>
+                    <p class="text-secondary small mb-0">
+                        All database operations execute strictly through <strong>SQLAlchemy ORM</strong>
+                        with parameterized queries. Malicious inputs like <code>' OR '1'='1</code> are treated safely as data.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="sls-card sls-feature-card h-100 p-4">
+                    <div class="sls-icon-box sls-icon-indigo mb-3">
+                        <i class="bi bi-qr-code-scan"></i>
+                    </div>
+                    <h5 class="text-white fw-semibold">Two-Factor Authentication</h5>
+                    <p class="text-secondary small mb-0">
+                        Optional TOTP 2FA compatible with Google &amp; Microsoft Authenticator.
+                        Secrets are encrypted at rest, OTP replay is blocked, and recovery codes are bcrypt-hashed.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="sls-card sls-feature-card h-100 p-4">
+                    <div class="sls-icon-box sls-icon-red mb-3">
+                        <i class="bi bi-shield-exclamation"></i>
+                    </div>
+                    <h5 class="text-white fw-semibold">Login Attempt Protection</h5>
+                    <p class="text-secondary small mb-0">
+                        Combines <strong>Flask-Limiter</strong> IP rate limiting with temporary per-account
+                        lockouts after repeated failures to defend against brute-force and credential stuffing.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Project Summary Section -->
+    <section class="sls-card p-4 p-md-5 mt-2">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h3 class="fw-bold text-white mb-2">About This Project</h3>
+                <p class="text-secondary mb-3">
+                    Authentication is the first line of defense in every web application. Weak passwords,
+                    plain-text storage, SQL injection, and broken session handling remain among the most
+                    common vulnerabilities listed in the OWASP Top 10.
+                </p>
+                <p class="text-secondary mb-0">
+                    This project demonstrates how to mitigate these threats using clean, modular Python code
+                    and proven security libraries. Note an important cybersecurity distinction:
+                    <strong class="text-white">passwords are hashed (one-way), not encrypted (two-way)</strong>,
+                    so even if a database is leaked, original passwords cannot be decrypted.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{{ url_for('auth.about') }}" class="btn btn-outline-info rounded-pill px-4">
+                    Explore Architecture <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

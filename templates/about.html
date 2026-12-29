@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}About Project | Secure Login System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="sls-card p-4 p-md-5 mb-4">
+        <span class="badge sls-pill-badge mb-2">College Cybersecurity Mini Project</span>
+        <h1 class="h2 fw-bold text-white mb-3">About Secure Login System</h1>
+        <p class="text-secondary mb-0">
+            This application demonstrates how modern web applications implement secure user authentication
+            end-to-end using Python, Flask, SQLAlchemy ORM, bcrypt, Flask-WTF, Flask-Limiter, and PyOTP.
+            Below is a beginner-friendly summary of the core security concepts ideal for project demonstration and viva examination.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="sls-card h-100 p-4">
+                <h5 class="fw-bold text-white mb-2"><i class="bi bi-fingerprint text-info me-2"></i>1. Password Hashing (bcrypt)</h5>
+                <p class="text-secondary small mb-2">
+                    <strong>Hashing vs. Encryption:</strong> Encryption is two-way (data can be decrypted with a key).
+                    Hashing is one-way (it cannot be reversed). Passwords must always be <em>hashed</em>.
+                </p>
+                <p class="text-secondary small mb-0">
+                    <code>bcrypt</code> adds a unique random <strong>salt</strong> per password to defeat rainbow table attacks
+                    and uses a configurable work factor (cost = 12) so brute-force guessing is intentionally slow.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="sls-card h-100 p-4">
+                <h5 class="fw-bold text-white mb-2"><i class="bi bi-database-lock text-info me-2"></i>2. SQL Injection Prevention</h5>
+                <p class="text-secondary small mb-0">
+                    Every database query uses <strong>SQLAlchemy ORM</strong> with parameterized queries instead of string concatenation.
+                    Even if an attacker enters <code>' OR '1'='1</code> in the login form, the database treats it strictly as plain text,
+                    never as executable SQL code.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="sls-card h-100 p-4">
+                <h5 class="fw-bold text-white mb-2"><i class="bi bi-cookie text-info me-2"></i>3. Session Management &amp; CSRF</h5>
+                <p class="text-secondary small mb-0">
+                    Sessions use <code>HttpOnly</code>, <code>SameSite=Lax</code> cookies, regenerate on login to stop
+                    session fixation, expire after inactivity, and increment a <code>session_version</code> when passwords change.
+                    All state-changing POST forms (including Logout) require a valid CSRF token from <strong>Flask-WTF</strong>.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="sls-card h-100 p-4">
+                <h5 class="fw-bold text-white mb-2"><i class="bi bi-qr-code-scan text-info me-2"></i>4. Optional TOTP 2FA &amp; Rate Limiting</h5>
+                <p class="text-secondary small mb-0">
+                    Two-Factor Authentication follows RFC 6238 using <strong>PyOTP</strong>. TOTP secrets are encrypted at rest with
+                    Fernet, replay of recently used OTPs is blocked, and one-time recovery codes are stored as bcrypt hashes.
+                    <strong>Flask-Limiter</strong> plus temporary account lockouts block repeated brute-force login attempts.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="sls-card p-4">
+        <h5 class="fw-bold text-white mb-3"><i class="bi bi-stack text-info me-2"></i>Technology Stack</h5>
+        <div class="row g-3 small text-secondary">
+            <div class="col-md-4"><strong class="text-white">Frontend:</strong> HTML5, CSS3, JavaScript, Bootstrap 5, Jinja2</div>
+            <div class="col-md-4"><strong class="text-white">Backend:</strong> Python 3, Flask, SQLAlchemy ORM, SQLite</div>
+            <div class="col-md-4"><strong class="text-white">Security &amp; Tests:</strong> bcrypt, Flask-WTF, Flask-Login, Flask-Limiter, PyOTP, QRCode, Cryptography, Pytest</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
